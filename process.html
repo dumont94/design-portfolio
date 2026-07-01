@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Process — Nigel Dumont</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0A0A0A; --border: rgba(255,255,255,0.09);
+    --text: #F2F2F2; --muted: #999; --nav-bg: rgba(10,10,10,0.9);
+    --mono: 'Space Mono', monospace; --sans: 'Space Grotesk', sans-serif;
+  }
+  [data-theme="light"] {
+    --bg: #F4F4F0; --border: rgba(0,0,0,0.1);
+    --text: #0A0A0A; --muted: #555; --nav-bg: rgba(244,244,240,0.92);
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 2.5rem;
+    background: var(--nav-bg); backdrop-filter: blur(14px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-brand { display: flex; flex-direction: column; gap: 3px; }
+  .nav-logo { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: 0.01em; }
+  .nav-built { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.05em; }
+  .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { font-family: var(--mono); font-size: 12px; color: var(--muted); text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+  .nav-it { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #F97316; text-decoration: none; border: 0.5px solid rgba(249,115,22,0.45); border-radius: 4px; padding: 5px 10px; transition: background 0.15s, border-color 0.15s; line-height: 1; font-family: var(--mono); }
+  .nav-it:hover { background: rgba(249,115,22,0.08); border-color: #F97316; }
+  .theme-toggle { background: none; border: 0.5px solid var(--border); border-radius: 3px; color: var(--muted); font-family: var(--mono); font-size: 11px; padding: 5px 10px; cursor: pointer; letter-spacing: 0.06em; transition: all 0.2s; }
+  .theme-toggle:hover { color: var(--text); border-color: var(--muted); }
+
+  .page-header { padding: 7rem 2.5rem 2rem; }
+  .page-header h1 { font-size: clamp(2rem, 5vw, 4rem); font-weight: 700; letter-spacing: -0.03em; }
+  .page-header p { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.5rem; }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .gallery-item {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.04); }
+
+  .lightbox { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.96); align-items: center; justify-content: center; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 95vw; max-height: 95vh; object-fit: contain; }
+  .lightbox-close { position: fixed; top: 1.5rem; right: 2rem; font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.5); cursor: pointer; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .lightbox-close:hover { color: #fff; }
+
+  footer { padding: 2rem 2.5rem; border-top: 0.5px solid var(--border); }
+  .footer-copy { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.06em; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .page-header { padding: 5rem 1.25rem 1.5rem; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">
+    <a class="nav-logo" href="index.html">nigeldumont.io</a>
+    <span class="nav-built">Built with Claude Code &middot; HTML &middot; CSS &middot; JS</span>
+  </div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="process.html" class="active">process</a></li>
+      <li><a href="apparel.html">apparel</a></li>
+      <li><a href="photo.html">photo</a></li>
+      <li><a href="index.html#contact">contact</a></li>
+    </ul>
+    <a class="nav-it" href="https://dumont94.github.io/nigeldumont.github.io/" target="_blank">IT portfolio →</a>
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">light</button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>Process</h1>
+  <p>Behind the Work &nbsp;&middot;&nbsp; Sketches, Specs &amp; Production</p>
+</div>
+
+<div class="gallery">
+  <div class="gallery-item"><img src="process/08-1-19-0510.jpg" alt="" loading="lazy"></div>
+  <div class="gallery-item"><img src="process/08-1-19-0512.jpg" alt="" loading="lazy"></div>
+  <div class="gallery-item"><img src="process/IMG_4659.jpg" alt="" loading="lazy"></div>
+  <div class="gallery-item"><img src="process/IMG_1065.JPG" alt="" loading="lazy"></div>
+  <div class="gallery-item"><img src="process/IMG_1066.JPG" alt="" loading="lazy"></div>
+  <div class="gallery-item"><img src="process/IMG_1068.jpg" alt="" loading="lazy"></div>
+  <div class="gallery-item"><img src="process/IMG_0805.JPG" alt="" loading="lazy"></div>
+  <div class="gallery-item"><img src="process/08-1-19-0508.jpeg" alt="" loading="lazy"></div>
+  <div class="gallery-item"><img src="process/08-1-19-0518.jpg" alt="" loading="lazy"></div>
+  <div class="gallery-item"><img src="process/08-1-19-5938.jpg" alt="" loading="lazy"></div>
+  <div class="gallery-item"><img src="process/0E46736D-734B-4310-9350-FF2AF2ECCE47.JPG" alt="" loading="lazy"></div>
+  <div class="gallery-item"><img src="process/FullSizeRender.jpg" alt="" loading="lazy"></div>
+</div>
+
+<footer>
+  <p class="footer-copy">&#169; 2026 NIGEL DUMONT &middot; CHICAGO, IL</p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" onclick="closeLightbox()">close ✕</span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const btn = document.getElementById('themeBtn');
+    html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    btn.textContent = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  }
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.getElementById('lightbox-img').src = item.querySelector('img').src;
+      document.getElementById('lightbox').classList.add('open');
+    });
+  });
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+  document.getElementById('lightbox').addEventListener('click', e => { if (e.target !== document.getElementById('lightbox-img')) closeLightbox(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nigel Dumont — Creative Direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0A0A0A;
+    --surface: #141414;
+    --surface2: #1e1e1e;
+    --border: rgba(255,255,255,0.09);
+    --text: #F2F2F2;
+    --muted: #999;
+    --muted2: #ccc;
+    --nav-bg: rgba(10,10,10,0.85);
+    --mono: 'Space Mono', monospace;
+    --sans: 'Space Grotesk', sans-serif;
+  }
+
+  [data-theme="light"] {
+    --bg: #F4F4F0;
+    --surface: #EAEAE6;
+    --surface2: #E0E0DC;
+    --border: rgba(0,0,0,0.1);
+    --text: #0A0A0A;
+    --muted: #555;
+    --muted2: #222;
+    --nav-bg: rgba(244,244,240,0.88);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; transition: background 0.3s, color 0.3s; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 2.5rem;
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-brand { display: flex; flex-direction: column; gap: 3px; }
+  .nav-logo { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: 0.01em; }
+  .nav-built { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.05em; }
+  .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { font-family: var(--mono); font-size: 12px; color: var(--muted); text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+  .nav-it { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #F97316; text-decoration: none; border: 0.5px solid rgba(249,115,22,0.45); border-radius: 4px; padding: 5px 10px; transition: background 0.15s, border-color 0.15s; line-height: 1; font-family: var(--mono); }
+  .nav-it:hover { background: rgba(249,115,22,0.08); border-color: #F97316; }
+  .theme-toggle { background: none; border: 0.5px solid var(--border); border-radius: 3px; color: var(--muted); font-family: var(--mono); font-size: 11px; padding: 5px 10px; cursor: pointer; letter-spacing: 0.06em; transition: all 0.2s; }
+  .theme-toggle:hover { color: var(--text); border-color: var(--muted); }
+
+  /* HERO */
+  .hero { position: relative; height: 100vh; overflow: hidden; display: flex; align-items: flex-end; }
+  .hero-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.55); opacity: 0; transition: opacity 0.8s ease-in-out; }
+  .hero-slide.active { opacity: 1; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.15) 55%, transparent 100%); }
+  .hero-content { position: relative; z-index: 2; padding: 0 2.5rem 4.5rem; width: 100%; display: flex; justify-content: space-between; align-items: flex-end; }
+  .hero-left h1 { font-size: clamp(3.5rem, 9vw, 7.5rem); font-weight: 700; line-height: 0.92; letter-spacing: -0.03em; margin-bottom: 1rem; color: #fff; }
+  .hero-left p { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.65); letter-spacing: 0.1em; text-transform: uppercase; }
+  .hero-right { text-align: right; }
+  .hero-right p { font-family: var(--mono); font-size: 10px; color: rgba(255,255,255,0.55); letter-spacing: 0.08em; line-height: 2.2; text-transform: uppercase; }
+
+  /* INTRO */
+  .intro { padding: 7rem 2.5rem; max-width: 1100px; margin: 0 auto; border-bottom: 0.5px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .intro-left h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.5rem; color: var(--text); }
+  .intro-left h2 span { color: var(--muted); }
+  .intro-left p { font-size: 15px; color: var(--muted2); line-height: 1.85; }
+  .intro-right { display: flex; flex-direction: column; gap: 2.5rem; padding-top: 0.5rem; }
+  .intro-stat { border-left: 1.5px solid var(--border); padding-left: 1.5rem; }
+  .intro-stat-num { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin-bottom: 0.3rem; color: var(--text); }
+  .intro-stat-label { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* CLIENTS */
+  .clients-section { border-bottom: 0.5px solid var(--border); padding: 5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 2.5rem; }
+  .clients-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 0.5px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .client-cell { background: var(--surface); padding: 1.75rem 1.5rem; transition: background 0.2s; }
+  .client-cell:hover { background: var(--surface2); }
+  .client-name { font-size: 14px; font-weight: 600; margin-bottom: 0.3rem; color: var(--text); }
+  .client-type { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* TOOLS */
+  .tools-section { border-bottom: 0.5px solid var(--border); padding: 5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+  .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 0.5px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .tool-cell { background: var(--surface); padding: 2rem; transition: background 0.2s; }
+  .tool-cell:hover { background: var(--surface2); }
+  .tool-title { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
+  .tool-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tool-tag { font-family: var(--mono); font-size: 11px; color: var(--muted2); padding: 3px 8px; background: var(--surface2); border-radius: 3px; border: 0.5px solid var(--border); }
+
+  /* WORK LINKS */
+  .work-section { padding: 5rem 2.5rem; max-width: 1100px; margin: 0 auto; border-bottom: 0.5px solid var(--border); }
+  .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 0.5px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .work-card { background: var(--surface); padding: 2rem; text-decoration: none; color: inherit; transition: background 0.2s; display: flex; flex-direction: column; gap: 0.5rem; }
+  .work-card:hover { background: var(--surface2); }
+  .work-card-type { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .work-card-title { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+  .work-card-arrow { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: auto; padding-top: 1rem; }
+
+  /* CONTACT */
+  .contact-section { padding: 7rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+  .contact-section h2 { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin-bottom: 3rem; color: var(--text); }
+  .contact-section h2 span { color: var(--muted); }
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-link { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; display: flex; align-items: center; gap: 0.75rem; }
+  .contact-link::before { content: '→'; font-size: 11px; }
+  .contact-link:hover { color: var(--text); }
+
+  footer { padding: 2rem 2.5rem; border-top: 0.5px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.06em; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-family: var(--mono); font-size: 10px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--text); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .hero-content { flex-direction: column; align-items: flex-start; gap: 1.5rem; padding: 0 1.25rem 3rem; }
+    .hero-right { text-align: left; }
+    .intro { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.25rem; }
+    .clients-grid { grid-template-columns: repeat(2, 1fr); }
+    .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    .work-grid { grid-template-columns: 1fr; }
+    .clients-section, .tools-section, .work-section, .contact-section { padding: 4rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <a class="nav-logo" href="#hero">nigeldumont.io</a>
+    <span class="nav-built">Built with Claude Code &middot; HTML &middot; CSS &middot; JS</span>
+  </div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="process.html">process</a></li>
+      <li><a href="apparel.html">apparel</a></li>
+      <li><a href="photo.html">photo</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+    <a class="nav-it" href="https://dumont94.github.io/nigeldumont.github.io/" target="_blank">IT portfolio →</a>
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">light</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <img class="hero-slide active" src="photo/59B7E74C-C843-40FA-AA96-3C9E8F96DC44.jpg" alt="" />
+  <img class="hero-slide" src="photo/FullSizeRender_4.jpg" alt="" />
+  <img class="hero-slide" src="photo/FullSizeRender_1.jpg" alt="" />
+  <img class="hero-slide" src="photo/9565EC45-FE81-4254-BABF-AA28395DA46A.JPG" alt="" />
+  <img class="hero-slide" src="photo/21-3-18-2507.jpg" alt="" />
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <h1>Nigel<br>Dumont.</h1>
+      <p>Designer &nbsp;&middot;&nbsp; Illustrator &nbsp;&middot;&nbsp; Photographer &nbsp;&middot;&nbsp; Chicago</p>
+    </div>
+    <div class="hero-right">
+      <p>
+        Brand Identity<br>
+        Apparel Design<br>
+        Vector Illustration<br>
+        Photography<br>
+        Video Editing<br>
+        3D Animation<br>
+        Web Development
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<div class="intro">
+  <div class="intro-left">
+    <h2>10 years building brands <span>that actually mean something.</span></h2>
+    <p>Chicago-based designer, illustrator, and photographer working across brand identity, apparel, vector art, video, and web since 2014. I've helped launch record labels, build streetwear brands, create tour merch, and develop visual identities for clients across music, automotive, cannabis, real estate, and fashion. I work in Adobe Illustrator, Photoshop, and Premiere, shoot with a DSLR, and build on the web — front-end to deployment.</p>
+  </div>
+  <div class="intro-right">
+    <div class="intro-stat">
+      <div class="intro-stat-num">10+</div>
+      <div class="intro-stat-label">Years in design & illustration</div>
+    </div>
+    <div class="intro-stat">
+      <div class="intro-stat-num">30+</div>
+      <div class="intro-stat-label">Brands & clients worked with</div>
+    </div>
+    <div class="intro-stat">
+      <div class="intro-stat-num">5</div>
+      <div class="intro-stat-label">Industries — music, auto, fashion, cannabis, web</div>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENTS -->
+<div class="clients-section">
+  <p class="section-label">// Notable clients & collaborations</p>
+  <div class="clients-grid">
+    <div class="client-cell">
+      <div class="client-name">Curren$y</div>
+      <div class="client-type">Jet Life Apparel Launch &middot; Tour Merch</div>
+    </div>
+    <div class="client-cell">
+      <div class="client-name">Wiz Khalifa</div>
+      <div class="client-type">Music Industry &middot; Branding</div>
+    </div>
+    <div class="client-cell">
+      <div class="client-name">Highbridge The Label</div>
+      <div class="client-type">A Boogie Wit Da Hoodie &middot; Label Work</div>
+    </div>
+    <div class="client-cell">
+      <div class="client-name">147 Calboy</div>
+      <div class="client-type">Chicago &middot; Tour &amp; Label Design</div>
+    </div>
+    <div class="client-cell">
+      <div class="client-name">Stomp Down Records</div>
+      <div class="client-type">Logo &middot; Brand Identity</div>
+    </div>
+    <div class="client-cell">
+      <div class="client-name">Precision Design Group</div>
+      <div class="client-type">Odd Future ties &middot; Apparel &amp; Brand</div>
+    </div>
+    <div class="client-cell">
+      <div class="client-name">McLaren Chicago</div>
+      <div class="client-type">Automotive &middot; Visual Design</div>
+    </div>
+    <div class="client-cell">
+      <div class="client-name">Garage Welt</div>
+      <div class="client-type">LA Automotive Brand &middot; Identity</div>
+    </div>
+    <div class="client-cell">
+      <div class="client-name">Hollywood Hemp</div>
+      <div class="client-type">Cannabis &middot; Brand Identity</div>
+    </div>
+    <div class="client-cell">
+      <div class="client-name">Structure 147</div>
+      <div class="client-type">Real Estate &middot; Logo &amp; Brand</div>
+    </div>
+    <div class="client-cell">
+      <div class="client-name">Modest Skateshop</div>
+      <div class="client-type">Chicago &middot; Graphic Design</div>
+    </div>
+    <div class="client-cell">
+      <div class="client-name">Young &amp; Reckless</div>
+      <div class="client-type">Streetwear &middot; Apparel Design</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOOLS -->
+<div class="tools-section">
+  <p class="section-label">// Tools & disciplines</p>
+  <div class="tools-grid">
+    <div class="tool-cell">
+      <div class="tool-title">Design & Illustration</div>
+      <div class="tool-tags">
+        <span class="tool-tag">Adobe Illustrator</span>
+        <span class="tool-tag">Adobe Photoshop</span>
+        <span class="tool-tag">Vector Art</span>
+        <span class="tool-tag">Typography</span>
+        <span class="tool-tag">Brand Identity</span>
+        <span class="tool-tag">Logo Design</span>
+      </div>
+    </div>
+    <div class="tool-cell">
+      <div class="tool-title">Video & Motion</div>
+      <div class="tool-tags">
+        <span class="tool-tag">Adobe Premiere</span>
+        <span class="tool-tag">After Effects</span>
+        <span class="tool-tag">3D Animation</span>
+        <span class="tool-tag">Video Editing</span>
+        <span class="tool-tag">Motion Graphics</span>
+        <span class="tool-tag">Color Grading</span>
+      </div>
+    </div>
+    <div class="tool-cell">
+      <div class="tool-title">Apparel & Production</div>
+      <div class="tool-tags">
+        <span class="tool-tag">Apparel Design</span>
+        <span class="tool-tag">Mockup Production</span>
+        <span class="tool-tag">Color Spec</span>
+        <span class="tool-tag">Screen Print</span>
+        <span class="tool-tag">Tour Merch</span>
+        <span class="tool-tag">Print-Ready Files</span>
+      </div>
+    </div>
+    <div class="tool-cell">
+      <div class="tool-title">Web & Photography</div>
+      <div class="tool-tags">
+        <span class="tool-tag">HTML</span>
+        <span class="tool-tag">CSS</span>
+        <span class="tool-tag">JavaScript</span>
+        <span class="tool-tag">GitHub Pages</span>
+        <span class="tool-tag">DSLR Photography</span>
+        <span class="tool-tag">Photo Editing</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WORK LINKS -->
+<div class="work-section">
+  <p class="section-label">// Work</p>
+  <div class="work-grid">
+    <a class="work-card" href="process.html">
+      <span class="work-card-type">Behind the Work</span>
+      <span class="work-card-title">Process</span>
+      <span class="work-card-arrow">View →</span>
+    </a>
+    <a class="work-card" href="apparel.html">
+      <span class="work-card-type">Fashion & Merch</span>
+      <span class="work-card-title">Apparel</span>
+      <span class="work-card-arrow">View →</span>
+    </a>
+    <a class="work-card" href="photo.html">
+      <span class="work-card-type">Automotive & Lifestyle</span>
+      <span class="work-card-title">Photography</span>
+      <span class="work-card-arrow">View →</span>
+    </a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <h2>Let's build<br><span>something.</span></h2>
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:ndstudioschi@gmail.com">ndstudioschi@gmail.com</a>
+    <a class="contact-link" href="https://linkedin.com/in/nigel-dumont" target="_blank">linkedin.com/in/nigel-dumont</a>
+    <a class="contact-link" href="https://youtube.com/@312CLIPZ" target="_blank">youtube · @312CLIPZ</a>
+    <a class="contact-link" href="https://dumont94.github.io/nigeldumont.github.io/" target="_blank">IT Portfolio</a>
+  </div>
+</div>
+
+<footer>
+  <p class="footer-copy">&#169; 2026 NIGEL DUMONT &middot; CHICAGO, IL</p>
+  <div class="footer-links">
+    <a href="mailto:ndstudioschi@gmail.com">EMAIL</a>
+    <a href="https://linkedin.com/in/nigel-dumont" target="_blank">LINKEDIN</a>
+    <a href="https://youtube.com/@312CLIPZ" target="_blank">YOUTUBE</a>
+    <a href="https://github.com/dumont94" target="_blank">GITHUB</a>
+  </div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const btn = document.getElementById('themeBtn');
+    if (html.getAttribute('data-theme') === 'dark') {
+      html.setAttribute('data-theme', 'light');
+      btn.textContent = 'dark';
+    } else {
+      html.setAttribute('data-theme', 'dark');
+      btn.textContent = 'light';
+    }
+  }
+
+  (function() {
+    const slides = document.querySelectorAll('.hero-slide');
+    let current = 0;
+    setInterval(() => {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }, 2500);
+  })();
+</script>
+
+</body>
+</html>
